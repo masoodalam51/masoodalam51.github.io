@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6d28d9">
+<title>Code Converter</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #7c3aed;
+    --primary-dark: #5b21b6;
+    --light-purple: #f5f0ff;
+    --border: #e9dffb;
+    --text: #241b35;
+    --muted: #857b96;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 30px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Inter, -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+    color: var(--text);
+    background: linear-gradient(135deg, #f5f0ff, #eee7ff, #faf8ff);
+}
+
+.container {
+    width: 100%;
+    max-width: 520px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.logo {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 15px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 26px;
+    font-weight: 800;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #9333ea, #6d28d9);
+    box-shadow: 0 8px 20px #7c3aed40;
+}
+
+h1 {
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: -1px;
+}
+
+.header p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 9px;
+}
+
+.card {
+    padding: 23px;
+    margin-bottom: 16px;
+    background: white;
+    border: 1px solid #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px #54228a0c;
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 17px;
+}
+
+.icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    color: var(--primary);
+    background: var(--light-purple);
+    border-radius: 11px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.card-heading h2 {
+    font-size: 16px;
+    margin: 0;
+}
+
+.card-heading p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #665b76;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    background: #fcfaff;
+    color: var(--text);
+    font-size: 17px;
+    outline: none;
+    transition: .2s;
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #7c3aed15;
+    background: white;
+}
+
+.arrow {
+    text-align: center;
+    color: var(--primary);
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.output-box {
+    padding: 15px;
+    min-height: 57px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-radius: 11px;
+    background: var(--light-purple);
+    border: 1px solid #ede3ff;
+}
+
+.output {
+    font-size: 21px;
+    font-weight: 750;
+    color: var(--primary-dark);
+    word-break: break-all;
+    letter-spacing: 2px;
+}
+
+.copy {
+    flex-shrink: 0;
+    padding: 9px 13px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.copy:hover {
+    background: var(--primary-dark);
+}
+
+.mapping {
+    padding: 22px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px #54228a0c;
+}
+
+.mapping h3 {
+    margin: 0 0 16px;
+    font-size: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+}
+
+.grid span {
+    text-align: center;
+    padding: 11px 3px;
+    border-radius: 9px;
+    background: #f8f5ff;
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--primary-dark);
+}
+
+.footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 22px;
+}
+
+@media (max-width: 380px) {
+    .card {
+        padding: 17px;
+    }
+
+    .output {
+        font-size: 18px;
+    }
+
+    .copy {
+        padding: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <header class="header">
+        <div class="logo">⇄</div>
+        <h1>Code Converter</h1>
+        <p>Convert letters and numbers instantly.</p>
+    </header>
+
+    <!-- Letters to Numbers -->
+    <section class="card">
+
+        <div class="card-heading">
+            <div class="icon">Aa</div>
+            <div>
+                <h2>Letters to Numbers</h2>
+                <p>Convert your letters into numbers</p>
+            </div>
+        </div>
+
+        <label for="letterInput">Enter Letters</label>
+        <input
+            id="letterInput"
+            type="text"
+            placeholder="e.g. KANPUR"
+            autocomplete="off"
+            spellcheck="false"
+        >
+
+        <div class="arrow">↓</div>
+
+        <label>Converted Numbers</label>
+        <div class="output-box">
+            <div class="output" id="numberOutput">—</div>
+            <button class="copy" onclick="copyValue('numberOutput', this)">
+                Copy
+            </button>
+        </div>
+
+    </section>
+
+    <!-- Numbers to Letters -->
+    <section class="card">
+
+        <div class="card-heading">
+            <div class="icon">123</div>
+            <div>
+                <h2>Numbers to Letters</h2>
+                <p>Convert your numbers into letters</p>
+            </div>
+        </div>
+
+        <label for="numberInput">Enter Numbers</label>
+        <input
+            id="numberInput"
+            type="text"
+            placeholder="e.g. 012345"
+            autocomplete="off"
+            spellcheck="false"
+        >
+
+        <div class="arrow">↓</div>
+
+        <label>Converted Letters</label>
+        <div class="output-box">
+            <div class="output" id="letterOutput">—</div>
+            <button class="copy" onclick="copyValue('letterOutput', this)">
+                Copy
+            </button>
+        </div>
+
+    </section>
+
+    <!-- Mapping Reference -->
+    <section class="mapping">
+        <h3>Code Reference</h3>
+
+        <div class="grid">
+            <span>K = 0</span>
+            <span>A = 1</span>
+            <span>N = 2</span>
+            <span>P = 3</span>
+            <span>U = 4</span>
+            <span>R = 5</span>
+            <span>C = 6</span>
+            <span>I = 7</span>
+            <span>T = 8</span>
+            <span>9 = 9</span>
+        </div>
+    </section>
+
+    <div class="footer">
+        Simple • Fast • Private • Works Offline
+    </div>
+
+</main>
+
+<script>
+const letterToNumber = {
+    K: "0",
+    A: "1",
+    N: "2",
+    P: "3",
+    U: "4",
+    R: "5",
+    C: "6",
+    I: "7",
+    T: "8",
+    "9": "9"
+};
+
+const numberToLetter = {
+    "0": "K",
+    "1": "A",
+    "2": "N",
+    "3": "P",
+    "4": "U",
+    "5": "R",
+    "6": "C",
+    "7": "I",
+    "8": "T",
+    "9": "9"
+};
+
+// Letters to Numbers
+document.getElementById("letterInput")
+.addEventListener("input", function () {
+
+    const value = this.value.toUpperCase();
+
+    const result = [...value]
+        .map(char => letterToNumber[char] ?? char)
+        .join("");
+
+    document.getElementById("numberOutput").textContent =
+        result || "—";
+});
+
+// Numbers to Letters
+document.getElementById("numberInput")
+.addEventListener("input", function () {
+
+    const value = this.value;
+
+    const result = [...value]
+        .map(char => numberToLetter[char] ?? char)
+        .join("");
+
+    document.getElementById("letterOutput").textContent =
+        result || "—";
+});
+
+// Copy result
+async function copyValue(id, button) {
+
+    const result = document.getElementById(id).textContent;
+
+    if (result === "—") return;
+
+    try {
+        await navigator.clipboard.writeText(result);
+
+        button.textContent = "Copied!";
+
+        setTimeout(() => {
+            button.textContent = "Copy";
+        }, 1500);
+
+    } catch (error) {
+        button.textContent = "Copy failed";
+    }
+}
+</script>
+
+</body>
+</html>
