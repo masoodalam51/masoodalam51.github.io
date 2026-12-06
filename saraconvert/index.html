@@ -160,6 +160,8 @@ input:focus {
     color: var(--primary-dark);
     word-break: break-all;
     letter-spacing: 2px;
+    flex: 1;
+    min-width: 0;
 }
 
 .copy {
@@ -172,6 +174,7 @@ input:focus {
     font-size: 12px;
     font-weight: 650;
     cursor: pointer;
+    transition: .2s;
 }
 
 .copy:hover {
@@ -246,11 +249,12 @@ input:focus {
             <div class="icon">Aa</div>
             <div>
                 <h2>Letters to Numbers</h2>
-                <p>Convert your letters into numbers</p>
+                <p>Convert letters into numbers</p>
             </div>
         </div>
 
         <label for="letterInput">Enter Letters</label>
+
         <input
             id="letterInput"
             type="text"
@@ -262,6 +266,7 @@ input:focus {
         <div class="arrow">↓</div>
 
         <label>Converted Numbers</label>
+
         <div class="output-box">
             <div class="output" id="numberOutput">—</div>
             <button class="copy" onclick="copyValue('numberOutput', this)">
@@ -278,11 +283,12 @@ input:focus {
             <div class="icon">123</div>
             <div>
                 <h2>Numbers to Letters</h2>
-                <p>Convert your numbers into letters</p>
+                <p>Convert numbers into letters</p>
             </div>
         </div>
 
         <label for="numberInput">Enter Numbers</label>
+
         <input
             id="numberInput"
             type="text"
@@ -294,6 +300,7 @@ input:focus {
         <div class="arrow">↓</div>
 
         <label>Converted Letters</label>
+
         <div class="output-box">
             <div class="output" id="letterOutput">—</div>
             <button class="copy" onclick="copyValue('letterOutput', this)">
@@ -303,8 +310,9 @@ input:focus {
 
     </section>
 
-    <!-- Mapping Reference -->
+    <!-- Code Reference -->
     <section class="mapping">
+
         <h3>Code Reference</h3>
 
         <div class="grid">
@@ -319,6 +327,7 @@ input:focus {
             <span>T = 8</span>
             <span>9 = 9</span>
         </div>
+
     </section>
 
     <div class="footer">
@@ -328,6 +337,8 @@ input:focus {
 </main>
 
 <script>
+
+// Letter to Number Mapping
 const letterToNumber = {
     K: "0",
     A: "1",
@@ -341,6 +352,7 @@ const letterToNumber = {
     "9": "9"
 };
 
+// Number to Letter Mapping
 const numberToLetter = {
     "0": "K",
     "1": "A",
@@ -354,35 +366,44 @@ const numberToLetter = {
     "9": "9"
 };
 
-// Letters to Numbers
+
+// Letters to Numbers Converter
 document.getElementById("letterInput")
 .addEventListener("input", function () {
 
     const value = this.value.toUpperCase();
 
-    const result = [...value]
-        .map(char => letterToNumber[char] ?? char)
-        .join("");
+    const result = [...value].map(char => {
+        return letterToNumber[char] !== undefined
+            ? letterToNumber[char]
+            : char;
+    }).join("");
 
     document.getElementById("numberOutput").textContent =
         result || "—";
+
 });
 
-// Numbers to Letters
+
+// Numbers to Letters Converter
 document.getElementById("numberInput")
 .addEventListener("input", function () {
 
     const value = this.value;
 
-    const result = [...value]
-        .map(char => numberToLetter[char] ?? char)
-        .join("");
+    const result = [...value].map(char => {
+        return numberToLetter[char] !== undefined
+            ? numberToLetter[char]
+            : char;
+    }).join("");
 
     document.getElementById("letterOutput").textContent =
         result || "—";
+
 });
 
-// Copy result
+
+// Copy Result
 async function copyValue(id, button) {
 
     const result = document.getElementById(id).textContent;
@@ -392,16 +413,19 @@ async function copyValue(id, button) {
     try {
         await navigator.clipboard.writeText(result);
 
+        const originalText = button.textContent;
         button.textContent = "Copied!";
 
         setTimeout(() => {
-            button.textContent = "Copy";
+            button.textContent = originalText;
         }, 1500);
 
     } catch (error) {
         button.textContent = "Copy failed";
     }
+
 }
+
 </script>
 
 </body>
