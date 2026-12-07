@@ -119,6 +119,7 @@ input {
 
 input:focus {
     border-color: var(--primary);
+    box-shadow: 0 0 0 3px #7c3aed15;
 }
 
 .arrow {
@@ -214,12 +215,10 @@ input:focus {
     font-size: 11px;
     margin: 20px 0;
 }
-
 </style>
 </head>
 
 <body>
-
 <main class="container">
 
 <header class="header">
@@ -228,10 +227,9 @@ input:focus {
     <p>Convert letters, numbers and multipliers instantly.</p>
 </header>
 
-<!-- FIELD 1 -->
+<!-- 1. LETTERS TO NUMBERS -->
 
-<section class="card" id="letters-section">
-
+<section class="card">
     <div class="card-heading">
         <div class="icon">Aa</div>
         <div>
@@ -250,14 +248,11 @@ input:focus {
         <div class="output" id="numberOutput">—</div>
         <button class="copy" onclick="copyValue('numberOutput',this)">Copy</button>
     </div>
-
 </section>
 
+<!-- 2. NUMBERS TO LETTERS -->
 
-<!-- FIELD 2 -->
-
-<section class="card" id="numbers-section">
-
+<section class="card">
     <div class="card-heading">
         <div class="icon">123</div>
         <div>
@@ -267,7 +262,13 @@ input:focus {
     </div>
 
     <label for="numberInput">Enter Numbers</label>
-    <input id="numberInput" type="text" placeholder="e.g. 012345">
+    <input
+        id="numberInput"
+        type="text"
+        inputmode="numeric"
+        placeholder="e.g. 012345"
+        autocomplete="off"
+    >
 
     <div class="arrow">↓</div>
 
@@ -276,19 +277,16 @@ input:focus {
         <div class="output" id="letterOutput">—</div>
         <button class="copy" onclick="copyValue('letterOutput',this)">Copy</button>
     </div>
-
 </section>
 
-
-<!-- FIELD 3: MULTIPLIER -->
+<!-- 3. MULTIPLIER -->
 
 <section class="card" id="multiplier-section">
-
     <div class="card-heading">
         <div class="icon">×</div>
         <div>
             <h2>Multiplier Converter</h2>
-            <p>Multiply your number and convert the result into letters</p>
+            <p>Multiply and convert the result into letters</p>
         </div>
     </div>
 
@@ -310,7 +308,6 @@ input:focus {
     <div class="arrow">↓</div>
 
     <label>Multiplied Number (Rounded Up)</label>
-
     <div class="output-box">
         <div class="output" id="multipliedNumber">—</div>
         <button class="copy" onclick="copyValue('multipliedNumber',this)">Copy</button>
@@ -319,21 +316,16 @@ input:focus {
     <div style="height:18px"></div>
 
     <label>Final Converted Letters</label>
-
     <div class="output-box">
         <div class="output" id="multipliedLetters">—</div>
         <button class="copy" onclick="copyValue('multipliedLetters',this)">Copy</button>
     </div>
-
 </section>
 
-
-<!-- REFERENCE -->
+<!-- CODE REFERENCE -->
 
 <section class="mapping">
-
     <h3>Code Reference</h3>
-
     <div class="grid">
         <span>K = 0</span>
         <span>A = 1</span>
@@ -346,16 +338,15 @@ input:focus {
         <span>T = 8</span>
         <span>9 = 9</span>
     </div>
-
 </section>
 
 <div class="footer">Simple • Fast • Private • Works Offline</div>
 
 </main>
 
-
 <script>
 
+// Mapping
 const letterToNumber = {
     K:"0", A:"1", N:"2", P:"3", U:"4",
     R:"5", C:"6", I:"7", T:"8", "9":"9"
@@ -366,6 +357,7 @@ const numberToLetter = {
     "5":"R", "6":"C", "7":"I", "8":"T", "9":"9"
 };
 
+// Elements
 const letterInput = document.getElementById("letterInput");
 const numberInput = document.getElementById("numberInput");
 const multiplierInput = document.getElementById("multiplierInput");
@@ -373,74 +365,80 @@ const multiplierInput = document.getElementById("multiplierInput");
 const numberOutput = document.getElementById("numberOutput");
 const letterOutput = document.getElementById("letterOutput");
 
+let activeSource = "";
+
+// Convert letters into numbers
 function convertLetters(value) {
-    return [...value.toUpperCase()].map(char =>
-        letterToNumber[char] !== undefined
+    return Array.from(value.toUpperCase(), char =>
+        Object.prototype.hasOwnProperty.call(letterToNumber, char)
             ? letterToNumber[char]
             : char
     ).join("");
 }
 
+// Convert numbers into letters
 function convertNumbers(value) {
-    return [...value].map(char =>
-        numberToLetter[char] !== undefined
+    return Array.from(value, char =>
+        Object.prototype.hasOwnProperty.call(numberToLetter, char)
             ? numberToLetter[char]
             : char
     ).join("");
 }
 
-
-// FIRST FIELD
-
+// FIELD 1
 letterInput.addEventListener("input", function() {
-    numberOutput.textContent = this.value
-        ? convertLetters(this.value)
-        : "—";
+    activeSource = "letters";
+
+    const value = this.value;
+    numberOutput.textContent = value ? convertLetters(value) : "—";
 
     updateMultiplier();
 });
 
-
-// SECOND FIELD
-
+// FIELD 2
 numberInput.addEventListener("input", function() {
-    letterOutput.textContent = this.value
-        ? convertNumbers(this.value)
-        : "—";
+    activeSource = "numbers";
+
+    const value = this.value;
+
+    // Explicitly convert every digit to its corresponding letter.
+    letterOutput.textContent = value ? convertNumbers(value) : "—";
 
     updateMultiplier();
 });
 
-
-// THIRD FIELD
-
+// FIELD 3
 multiplierInput.addEventListener("input", updateMultiplier);
 
-
+// MULTIPLIER CALCULATION
 function updateMultiplier() {
-
-    const source = numberOutput.textContent;
-    const multiplier = multiplierInput.value;
 
     const resultNumber = document.getElementById("multipliedNumber");
     const resultLetters = document.getElementById("multipliedLetters");
     const calculation = document.getElementById("calculationText");
 
+    // Take the latest edited field as the source.
+    const source = activeSource === "numbers"
+        ? numberInput.value
+        : convertLetters(letterInput.value);
+
+    const factorText = multiplierInput.value;
+
     if (
-        source === "—" ||
+        source === "" ||
         !/^\d+$/.test(source) ||
-        multiplier === "" ||
-        !Number.isFinite(Number(multiplier)) ||
-        Number(multiplier) < 0
+        factorText === "" ||
+        !Number.isFinite(Number(factorText)) ||
+        Number(factorText) < 0
     ) {
         resultNumber.textContent = "—";
         resultLetters.textContent = "—";
-        calculation.textContent = "Enter a value and multiplier";
+        calculation.textContent = "Enter a valid number and multiplier";
         return;
     }
 
     const original = Number(source);
-    const factor = Number(multiplier);
+    const factor = Number(factorText);
     const product = original * factor;
 
     if (
@@ -454,24 +452,21 @@ function updateMultiplier() {
         return;
     }
 
-    // Round decimals UP to the next whole number.
+    // Round up to the next whole number.
     const finalNumber = Math.ceil(product);
 
-    // Convert the final number into letters.
-    const finalLetter = convertNumbers(String(finalNumber));
+    // Convert multiplied number into letters.
+    const finalLetters = convertNumbers(String(finalNumber));
 
     calculation.textContent =
         original + " × " + factor + " = " + product;
 
     resultNumber.textContent = String(finalNumber);
-    resultLetters.textContent = finalLetter;
+    resultLetters.textContent = finalLetters;
 }
 
-
-// COPY BUTTON
-
+// COPY
 async function copyValue(id, button) {
-
     const value = document.getElementById(id).textContent;
 
     if (value === "—") return;
@@ -492,6 +487,5 @@ async function copyValue(id, button) {
 }
 
 </script>
-
 </body>
 </html>
