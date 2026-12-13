@@ -3,361 +3,349 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#6d28d9">
-<title>Code Converter</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7c3aed">
+<title>Letter & Number Converter</title>
 
 <style>
-* { box-sizing: border-box; }
-
 :root {
     --primary: #7c3aed;
-    --dark: #5b21b6;
-    --light: #f5f0ff;
+    --primary-dark: #5b21b6;
+    --background: #f7f5ff;
+    --surface: #ffffff;
     --text: #241b35;
-    --muted: #857b96;
+    --muted: #746b82;
+    --border: #e8e0f5;
+    --success: #15803d;
+}
+
+* {
+    box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    padding: 25px 15px;
-    font-family: Arial, sans-serif;
+    padding: 24px 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
     color: var(--text);
-    background: linear-gradient(135deg,#f5f0ff,#eee7ff);
 }
 
 .container {
     width: 100%;
-    max-width: 520px;
+    max-width: 650px;
     margin: 0 auto;
 }
 
-.header {
+header {
     text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 28px;
 }
 
-.logo {
-    width: 55px;
-    height: 55px;
-    margin: 0 auto 12px;
-    display: grid;
-    place-items: center;
-    color: white;
-    font-size: 26px;
-    font-weight: bold;
-    border-radius: 16px;
-    background: linear-gradient(135deg,#9333ea,#6d28d9);
+header h1 {
+    margin: 0 0 8px;
+    font-size: clamp(25px, 5vw, 34px);
+    color: var(--primary-dark);
 }
 
-h1 { margin: 0; font-size: 27px; }
-
-.header p {
+header p {
+    margin: 0;
     color: var(--muted);
     font-size: 14px;
 }
 
 .card {
-    display: block;
-    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
     padding: 22px;
-    margin-bottom: 17px;
-    background: white;
-    border-radius: 17px;
-    box-shadow: 0 8px 30px #54228a0c;
-}
-
-.card-heading {
-    display: flex;
-    align-items: center;
-    gap: 12px;
     margin-bottom: 18px;
+    box-shadow: 0 5px 20px rgba(91, 33, 182, 0.06);
 }
 
-.icon {
-    width: 42px;
-    height: 42px;
-    display: grid;
-    place-items: center;
-    border-radius: 11px;
-    background: var(--light);
-    color: var(--primary);
+.card h2 {
+    margin: 0 0 18px;
     font-size: 19px;
-    font-weight: bold;
+    color: var(--primary-dark);
 }
 
-.card-heading h2 {
-    margin: 0;
-    font-size: 16px;
-}
-
-.card-heading p {
-    margin: 4px 0 0;
-    font-size: 12px;
-    color: var(--muted);
-}
-
-label {
+.field-label {
     display: block;
     margin-bottom: 8px;
-    font-size: 12px;
-    font-weight: bold;
-    color: #665b76;
+    font-size: 13px;
+    font-weight: 700;
 }
 
 input {
-    display: block;
     width: 100%;
-    padding: 15px;
-    border: 1.5px solid #e9dffb;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
     border-radius: 10px;
-    background: #fcfaff;
-    color: var(--text);
-    font-size: 17px;
+    font-size: 16px;
     outline: none;
+    color: var(--text);
+    background: #fff;
 }
 
 input:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px #7c3aed15;
-}
-
-.arrow {
-    text-align: center;
-    color: var(--primary);
-    font-size: 22px;
-    margin: 12px 0;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
 }
 
 .output-box {
+    margin-top: 16px;
+    padding: 14px;
+    background: #f5f0ff;
+    border: 1px solid #e5d8ff;
+    border-radius: 10px;
+}
+
+.output-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    min-height: 57px;
-    padding: 13px;
-    border-radius: 10px;
-    background: var(--light);
-    border: 1px solid #ede3ff;
+    margin-bottom: 8px;
 }
 
-.output {
-    flex: 1;
-    min-width: 0;
-    color: var(--dark);
-    font-size: 21px;
-    font-weight: bold;
-    letter-spacing: 2px;
+.output-heading span {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.output-value {
+    min-height: 25px;
+    font-size: 19px;
+    font-weight: 700;
     overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
-.copy {
-    flex-shrink: 0;
-    padding: 9px 13px;
+button {
     border: 0;
     border-radius: 8px;
+    padding: 9px 13px;
     background: var(--primary);
     color: white;
-    font-weight: bold;
+    font-size: 12px;
+    font-weight: 700;
     cursor: pointer;
 }
 
-.calculation {
-    padding: 14px;
-    margin-top: 15px;
-    background: #faf8ff;
-    border: 1px dashed #d9c8f5;
-    border-radius: 10px;
+button:hover {
+    background: var(--primary-dark);
 }
 
-.calculation small {
+button:focus-visible {
+    outline: 3px solid #c4b5fd;
+    outline-offset: 2px;
+}
+
+.copy-btn {
+    flex-shrink: 0;
+}
+
+.multiplier-input {
+    margin-bottom: 16px;
+}
+
+.calculation {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 14px;
+    overflow-wrap: anywhere;
+}
+
+.result-row {
+    padding: 13px 0;
+    border-top: 1px solid var(--border);
+}
+
+.result-row:first-of-type {
+    border-top: 0;
+}
+
+.result-label {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
+    font-size: 13px;
     color: var(--muted);
 }
 
-.calculation strong {
-    color: var(--dark);
-    font-size: 15px;
+.result-value {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--primary-dark);
     overflow-wrap: anywhere;
 }
 
 .mapping {
-    padding: 22px;
-    background: white;
-    border-radius: 17px;
-}
-
-.mapping h3 {
-    margin: 0 0 15px;
-    font-size: 15px;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(5,1fr);
-    gap: 8px;
-}
-
-.grid span {
-    padding: 11px 3px;
-    text-align: center;
-    border-radius: 8px;
-    background: var(--light);
-    color: var(--dark);
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.footer {
+    margin-top: 22px;
     text-align: center;
     color: var(--muted);
-    font-size: 11px;
-    margin: 20px 0;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 18px 12px;
+    }
+
+    .card {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .output-value {
+        font-size: 17px;
+    }
 }
 </style>
 </head>
 
 <body>
+
 <main class="container">
 
-<header class="header">
-    <div class="logo">⇄</div>
-    <h1>Code Converter</h1>
-    <p>Convert letters, numbers and multipliers instantly.</p>
-</header>
+    <header>
+        <h1>Letter & Number Converter</h1>
+        <p>Convert letters and numbers instantly</p>
+    </header>
 
-<!-- 1. LETTERS TO NUMBERS -->
+    <!-- Letters to Numbers -->
+    <section class="card">
+        <h2>Letters to Numbers</h2>
 
-<section class="card">
-    <div class="card-heading">
-        <div class="icon">Aa</div>
-        <div>
-            <h2>Letters to Numbers</h2>
-            <p>Convert letters into numbers</p>
+        <label class="field-label" for="letterInput">
+            Enter Letters
+        </label>
+
+        <input
+            type="text"
+            id="letterInput"
+            placeholder="Example: KANPURITY"
+            autocomplete="off"
+        >
+
+        <div class="output-box">
+            <div class="output-heading">
+                <span>Converted Numbers</span>
+                <button class="copy-btn" type="button"
+                    data-copy="numberOutput">Copy</button>
+            </div>
+
+            <div class="output-value" id="numberOutput" aria-live="polite">—</div>
         </div>
-    </div>
+    </section>
 
-    <label for="letterInput">Enter Letters</label>
-    <input id="letterInput" type="text" placeholder="e.g. KANPUR">
+    <!-- Numbers to Letters -->
+    <section class="card">
+        <h2>Numbers to Letters</h2>
 
-    <div class="arrow">↓</div>
+        <label class="field-label" for="numberInput">
+            Enter Numbers
+        </label>
 
-    <label>Converted Numbers</label>
-    <div class="output-box">
-        <div class="output" id="numberOutput">—</div>
-        <button class="copy" onclick="copyValue('numberOutput',this)">Copy</button>
-    </div>
-</section>
+        <input
+            type="text"
+            id="numberInput"
+            placeholder="Example: 0123456789"
+            inputmode="decimal"
+            autocomplete="off"
+        >
 
-<!-- 2. NUMBERS TO LETTERS -->
+        <div class="output-box">
+            <div class="output-heading">
+                <span>Converted Letters</span>
+                <button class="copy-btn" type="button"
+                    data-copy="letterOutput">Copy</button>
+            </div>
 
-<section class="card">
-    <div class="card-heading">
-        <div class="icon">123</div>
-        <div>
-            <h2>Numbers to Letters</h2>
-            <p>Convert numbers into letters</p>
+            <div class="output-value" id="letterOutput" aria-live="polite">—</div>
         </div>
-    </div>
+    </section>
 
-    <label for="numberInput">Enter Numbers</label>
-    <input
-        id="numberInput"
-        type="text"
-        inputmode="numeric"
-        placeholder="e.g. 012345"
-        autocomplete="off"
-    >
+    <!-- Multiplier Converter -->
+    <section class="card">
+        <h2>Multiplier Converter</h2>
 
-    <div class="arrow">↓</div>
+        <label class="field-label" for="multiplierInput">
+            Enter Multiplier
+        </label>
 
-    <label>Converted Letters</label>
-    <div class="output-box">
-        <div class="output" id="letterOutput">—</div>
-        <button class="copy" onclick="copyValue('letterOutput',this)">Copy</button>
-    </div>
-</section>
+        <input
+            type="number"
+            id="multiplierInput"
+            class="multiplier-input"
+            placeholder="Example: 1.65"
+            value="1"
+            min="0"
+            step="any"
+        >
 
-<!-- 3. MULTIPLIER -->
-
-<section class="card" id="multiplier-section">
-    <div class="card-heading">
-        <div class="icon">×</div>
-        <div>
-            <h2>Multiplier Converter</h2>
-            <p>Multiply and convert the result into letters</p>
+        <div class="calculation" id="calculationText">
+            Enter a value above to calculate.
         </div>
+
+        <div class="result-row">
+            <span class="result-label">Multiplied Number (Rounded Up)</span>
+            <div class="output-heading">
+                <div class="result-value" id="multipliedNumber">—</div>
+                <button class="copy-btn" type="button"
+                    data-copy="multipliedNumber">Copy</button>
+            </div>
+        </div>
+
+        <div class="result-row">
+            <span class="result-label">Final Letters</span>
+            <div class="output-heading">
+                <div class="result-value" id="multipliedLetters">—</div>
+                <button class="copy-btn" type="button"
+                    data-copy="multipliedLetters">Copy</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="mapping">
+        <strong>Conversion Mapping</strong><br>
+        K = 0 &nbsp; A = 1 &nbsp; N = 2 &nbsp; P = 3 &nbsp; U = 4<br>
+        R = 5 &nbsp; C = 6 &nbsp; I = 7 &nbsp; T = 8 &nbsp; Y = 9
     </div>
-
-    <label for="multiplierInput">Enter Multiplier</label>
-    <input
-        id="multiplierInput"
-        type="number"
-        inputmode="decimal"
-        step="any"
-        min="0"
-        placeholder="e.g. 1.65"
-    >
-
-    <div class="calculation">
-        <small>Calculation</small>
-        <strong id="calculationText">Enter a value and multiplier</strong>
-    </div>
-
-    <div class="arrow">↓</div>
-
-    <label>Multiplied Number (Rounded Up)</label>
-    <div class="output-box">
-        <div class="output" id="multipliedNumber">—</div>
-        <button class="copy" onclick="copyValue('multipliedNumber',this)">Copy</button>
-    </div>
-
-    <div style="height:18px"></div>
-
-    <label>Final Converted Letters</label>
-    <div class="output-box">
-        <div class="output" id="multipliedLetters">—</div>
-        <button class="copy" onclick="copyValue('multipliedLetters',this)">Copy</button>
-    </div>
-</section>
-
-<!-- CODE REFERENCE -->
-
-<section class="mapping">
-    <h3>Code Reference</h3>
-    <div class="grid">
-        <span>K = 0</span>
-        <span>A = 1</span>
-        <span>N = 2</span>
-        <span>P = 3</span>
-        <span>U = 4</span>
-        <span>R = 5</span>
-        <span>C = 6</span>
-        <span>I = 7</span>
-        <span>T = 8</span>
-        <span>9 = 9</span>
-    </div>
-</section>
-
-<div class="footer">Simple • Fast • Private • Works Offline</div>
 
 </main>
 
 <script>
+"use strict";
 
-// Mapping
+/* =================================
+   CONVERSION MAPPING
+================================= */
+
 const letterToNumber = {
-    K:"0", A:"1", N:"2", P:"3", U:"4",
-    R:"5", C:"6", I:"7", T:"8", "9":"9"
+    K: "0",
+    A: "1",
+    N: "2",
+    P: "3",
+    U: "4",
+    R: "5",
+    C: "6",
+    I: "7",
+    T: "8",
+    Y: "9"
 };
 
-const numberToLetter = {
-    "0":"K", "1":"A", "2":"N", "3":"P", "4":"U",
-    "5":"R", "6":"C", "7":"I", "8":"T", "9":"9"
-};
+const numberToLetter = [
+    "K", "A", "N", "P", "U",
+    "R", "C", "I", "T", "Y"
+];
 
-// Elements
+/* =================================
+   ELEMENTS
+================================= */
+
 const letterInput = document.getElementById("letterInput");
 const numberInput = document.getElementById("numberInput");
 const multiplierInput = document.getElementById("multiplierInput");
@@ -365,127 +353,164 @@ const multiplierInput = document.getElementById("multiplierInput");
 const numberOutput = document.getElementById("numberOutput");
 const letterOutput = document.getElementById("letterOutput");
 
-let activeSource = "";
+const calculationText = document.getElementById("calculationText");
+const multipliedNumber = document.getElementById("multipliedNumber");
+const multipliedLetters = document.getElementById("multipliedLetters");
 
-// Convert letters into numbers
+let activeSource = "letters";
+
+/* =================================
+   LETTERS TO NUMBERS
+================================= */
+
 function convertLetters(value) {
-    return Array.from(value.toUpperCase(), char =>
-        Object.prototype.hasOwnProperty.call(letterToNumber, char)
+    return Array.from(value.toUpperCase(), char => {
+        return Object.prototype.hasOwnProperty.call(letterToNumber, char)
             ? letterToNumber[char]
-            : char
-    ).join("");
+            : char;
+    }).join("");
 }
 
-// Convert numbers into letters
+/* =================================
+   NUMBERS TO LETTERS
+================================= */
+
 function convertNumbers(value) {
-    return Array.from(value, char =>
-        Object.prototype.hasOwnProperty.call(numberToLetter, char)
-            ? numberToLetter[char]
-            : char
-    ).join("");
+    return value.replace(/[0-9]/g, digit => {
+        return numberToLetter[Number(digit)];
+    });
 }
 
-// FIELD 1
-letterInput.addEventListener("input", function() {
+/* =================================
+   LETTER INPUT EVENT
+================================= */
+
+letterInput.addEventListener("input", function () {
     activeSource = "letters";
 
     const value = this.value;
-    numberOutput.textContent = value ? convertLetters(value) : "—";
+
+    numberOutput.textContent = value
+        ? convertLetters(value)
+        : "—";
 
     updateMultiplier();
 });
 
-// FIELD 2
-numberInput.addEventListener("input", function() {
+/* =================================
+   NUMBER INPUT EVENT
+================================= */
+
+numberInput.addEventListener("input", function () {
     activeSource = "numbers";
 
     const value = this.value;
 
-    // Explicitly convert every digit to its corresponding letter.
-    letterOutput.textContent = value ? convertNumbers(value) : "—";
+    letterOutput.textContent = value
+        ? convertNumbers(value)
+        : "—";
 
     updateMultiplier();
 });
 
-// FIELD 3
-multiplierInput.addEventListener("input", updateMultiplier);
+/* =================================
+   MULTIPLIER CALCULATOR
+================================= */
 
-// MULTIPLIER CALCULATION
 function updateMultiplier() {
 
-    const resultNumber = document.getElementById("multipliedNumber");
-    const resultLetters = document.getElementById("multipliedLetters");
-    const calculation = document.getElementById("calculationText");
-
-    // Take the latest edited field as the source.
     const source = activeSource === "numbers"
         ? numberInput.value
         : convertLetters(letterInput.value);
 
     const factorText = multiplierInput.value;
 
-    if (
-        source === "" ||
-        !/^\d+$/.test(source) ||
-        factorText === "" ||
-        !Number.isFinite(Number(factorText)) ||
-        Number(factorText) < 0
-    ) {
-        resultNumber.textContent = "—";
-        resultLetters.textContent = "—";
-        calculation.textContent = "Enter a valid number and multiplier";
+    if (source.trim() === "" || factorText.trim() === "") {
+        calculationText.textContent = "Enter a value and multiplier to calculate.";
+        multipliedNumber.textContent = "—";
+        multipliedLetters.textContent = "—";
+        return;
+    }
+
+    // Only calculate when the source is a valid number.
+    if (!/^\d+(?:\.\d+)?$/.test(source.trim())) {
+        calculationText.textContent = "Please enter a valid numeric value.";
+        multipliedNumber.textContent = "—";
+        multipliedLetters.textContent = "—";
         return;
     }
 
     const original = Number(source);
     const factor = Number(factorText);
-    const product = original * factor;
 
-    if (
-        !Number.isSafeInteger(original) ||
-        !Number.isFinite(product) ||
-        product > Number.MAX_SAFE_INTEGER
-    ) {
-        resultNumber.textContent = "—";
-        resultLetters.textContent = "—";
-        calculation.textContent = "Number is too large";
+    if (!Number.isFinite(original) || !Number.isFinite(factor) || factor < 0) {
+        calculationText.textContent = "Please enter a valid multiplier.";
+        multipliedNumber.textContent = "—";
+        multipliedLetters.textContent = "—";
         return;
     }
 
-    // Round up to the next whole number.
-    const finalNumber = Math.ceil(product);
+    const result = original * factor;
+    const finalNumber = Math.ceil(result);
 
-    // Convert multiplied number into letters.
-    const finalLetters = convertNumbers(String(finalNumber));
+    calculationText.textContent =
+        `${original} × ${factor} = ${result}`;
 
-    calculation.textContent =
-        original + " × " + factor + " = " + product;
+    multipliedNumber.textContent = finalNumber;
 
-    resultNumber.textContent = String(finalNumber);
-    resultLetters.textContent = finalLetters;
+    // Digit 9 converts to Y here as well.
+    multipliedLetters.textContent =
+        convertNumbers(String(finalNumber));
 }
 
-// COPY
-async function copyValue(id, button) {
-    const value = document.getElementById(id).textContent;
+multiplierInput.addEventListener("input", updateMultiplier);
 
-    if (value === "—") return;
+/* =================================
+   COPY BUTTONS
+================================= */
 
-    try {
-        await navigator.clipboard.writeText(value);
+document.querySelectorAll("[data-copy]").forEach(button => {
 
-        const oldText = button.textContent;
-        button.textContent = "Copied!";
+    button.addEventListener("click", async function () {
+
+        const target = document.getElementById(this.dataset.copy);
+        const value = target.textContent;
+
+        if (!value || value === "—") {
+            return;
+        }
+
+        try {
+            await navigator.clipboard.writeText(value);
+        } catch (error) {
+            const temporary = document.createElement("textarea");
+            temporary.value = value;
+            temporary.style.position = "fixed";
+            temporary.style.opacity = "0";
+
+            document.body.appendChild(temporary);
+            temporary.select();
+            document.execCommand("copy");
+            temporary.remove();
+        }
+
+        const originalText = this.textContent;
+        this.textContent = "Copied!";
 
         setTimeout(() => {
-            button.textContent = oldText;
-        }, 1500);
+            this.textContent = originalText;
+        }, 1200);
+    });
 
-    } catch (error) {
-        button.textContent = "Copy failed";
-    }
-}
+});
+
+/* =================================
+   INITIAL CALCULATION
+================================= */
+
+updateMultiplier();
 
 </script>
+
 </body>
 </html>
