@@ -5,7 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#7028a0">
-<title>Price Calculator</title>
+
+<title>Price Calculator | Sara Collection</title>
 
 <style>
 :root {
@@ -124,6 +125,12 @@ input:focus {
   font-variant-numeric: tabular-nums;
 }
 
+.gst-result {
+  border-top: 1px solid #e4d5ef;
+  margin-top: 17px;
+  padding-top: 15px;
+}
+
 .discount-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -225,10 +232,10 @@ input:focus {
 
   <header class="header">
     <h1>Price Calculator</h1>
-    <p>Simple, fast and offline price calculator</p>
+    <p>Sara Collection · Smart Price Calculator</p>
   </header>
 
-  <!-- PRICE INPUT -->
+  <!-- PRICE INPUT AND BASE PRICE -->
   <section class="card">
 
     <h2 class="section-title">Price Calculation</h2>
@@ -258,10 +265,27 @@ input:focus {
     </div>
 
     <div class="result">
+
       <div class="result-label">
         Base Price (Sale Price ÷ Multiplier)
       </div>
-      <div class="result-value" id="basePrice">₹0.00</div>
+
+      <div class="result-value" id="basePrice">
+        ₹0.00
+      </div>
+
+      <div class="gst-result">
+
+        <div class="result-label">
+          Base Price + 5% GST
+        </div>
+
+        <div class="result-value" id="gstPrice">
+          ₹0.00
+        </div>
+
+      </div>
+
     </div>
 
   </section>
@@ -298,6 +322,7 @@ input:focus {
     <h2 class="section-title">Custom Discount</h2>
 
     <div class="field">
+
       <label for="customDiscount">
         Enter Discount Percentage (%)
       </label>
@@ -311,6 +336,7 @@ input:focus {
         step="any"
         inputmode="decimal"
       >
+
     </div>
 
     <div class="custom-result">
@@ -332,13 +358,15 @@ input:focus {
 
   </section>
 
+  <!-- RESET -->
   <button class="reset-btn" id="resetBtn" type="button">
     ↻ Reset Calculator
   </button>
 
   <footer class="footer">
     Sara Collection · Price Calculator
-    <br>Works offline · No data is uploaded
+    <br>
+    Works Offline · No Data Uploaded
   </footer>
 
 </main>
@@ -346,39 +374,55 @@ input:focus {
 <script>
 "use strict";
 
+// Get input elements
 const salePrice = document.getElementById("salePrice");
 const multiplier = document.getElementById("multiplier");
 const customDiscount = document.getElementById("customDiscount");
 
-const money = value => {
+// Indian currency formatting
+function money(value) {
+
   if (!Number.isFinite(value)) return "—";
 
   return "₹" + value.toLocaleString("en-IN", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2
   });
-};
 
+}
+
+// Safely read numeric input
 function getNumber(input) {
-  if (input.value.trim() === "") return 0;
+
+  if (input.value.trim() === "") {
+    return 0;
+  }
 
   const value = Number(input.value);
 
   return Number.isFinite(value) ? value : 0;
+
 }
 
+// Main calculation function
 function calculate() {
 
   const price = Math.max(0, getNumber(salePrice));
   const mult = getNumber(multiplier);
 
-  // Base price
+  // 1. Calculate base price
   const base = mult > 0 ? price / mult : null;
 
   document.getElementById("basePrice").textContent =
     base === null ? "Enter valid multiplier" : money(base);
 
-  // Fixed discounts
+  // 2. Calculate base price with 5% GST
+  const gstPrice = base === null ? null : base * 1.05;
+
+  document.getElementById("gstPrice").textContent =
+    gstPrice === null ? "Enter valid multiplier" : money(gstPrice);
+
+  // 3. Fixed discount calculations
   [15, 20, 25].forEach(discount => {
 
     const finalPrice = price * (1 - discount / 100);
@@ -388,7 +432,7 @@ function calculate() {
 
   });
 
-  // Custom discount
+  // 4. Custom discount calculation
   const discountInput = customDiscount.value.trim();
 
   const discount = Math.min(
@@ -397,8 +441,13 @@ function calculate() {
   );
 
   if (discountInput === "") {
-    document.getElementById("discountAmount").textContent = money(0);
-    document.getElementById("customPrice").textContent = money(price);
+
+    document.getElementById("discountAmount").textContent =
+      money(0);
+
+    document.getElementById("customPrice").textContent =
+      money(price);
+
     return;
   }
 
@@ -410,14 +459,15 @@ function calculate() {
 
   document.getElementById("customPrice").textContent =
     money(finalPrice);
+
 }
 
-// Automatic calculation
+// Automatic live calculations
 salePrice.addEventListener("input", calculate);
 multiplier.addEventListener("input", calculate);
 customDiscount.addEventListener("input", calculate);
 
-// Reset
+// Reset calculator
 document.getElementById("resetBtn").addEventListener("click", () => {
 
   salePrice.value = "";
@@ -425,10 +475,12 @@ document.getElementById("resetBtn").addEventListener("click", () => {
   customDiscount.value = "";
 
   calculate();
+
 });
 
 // Initial calculation
 calculate();
+
 </script>
 
 </body>
